@@ -1,0 +1,23 @@
+MICROSCULIPRAN - MC-EV-03 - AUDITORÍA AUTOMATIZADA DE ACCESIBILIDAD
+Período de referencia del QA: 26/10/2026 al 04/12/2026
+Fecha de ejecución de los escaneos: 04/12/2026
+Dominio: https://microsculipran.duckdns.org
+Herramienta: BrowserStack Site Scanner - WCAG 2.1 AA
+Alcance: páginas públicas no autenticadas; sin operaciones que alteren datos.
+Puntajes (informativos, no KPI funcional): Inicio 59; Login 74; Mapa 82; Tarifas 59.
+Total: 44 observaciones (no necesariamente únicas); 7 requieren revisión manual.
+Detalle: Inicio 14 contraste+1 enlace, Login 7 contraste+2 etiquetas+1 autocomplete+1 viewport, Mapa 5 contraste+2 enlaces, Tarifas 9 contraste+2 enlaces.
+ADVERTENCIA: el informe de tarifas también notificó carga correcta de la página pero fallo al procesar incidencias. Requiere comprobar consistencia.
+Esta auditoría mide accesibilidad de las vistas públicas seleccionadas. No comprueba autenticación, transmisión GPS ni experiencia móvil completa; se presenta como evidencia complementaria de los 28 casos de prueba vigentes.
+
+Inicio - scanId=4405972 / scanRunId=2533769
+https://accessibility.browserstack.com/site-scanner/projects/MicrosCulipran%20-%20QA%20publico%202026-12-04/builds?thBuildId=kxgxqo3vco6kfw0kllfmzzcjfjy8xqwwzje00d43&recurring=false&tunnel_vision=false
+
+Login - scanId=4405976 / scanRunId=2533771
+https://accessibility.browserstack.com/site-scanner/projects/MicrosCulipran%20-%20QA%20pagina%20login%202026-12-04/builds?thBuildId=ncpazdyrcojhwjdjorthyxj4vnwhs7ln9ybbfzpv&recurring=false&tunnel_vision=false
+
+Mapa - scanId=4405977 / scanRunId=2533773
+https://accessibility.browserstack.com/site-scanner/projects/MicrosCulipran%20-%20QA%20pagina%20mapa%202026-12-04/builds?thBuildId=lxkin4fjfcnt0emtkvt3jag2lfozem2eeyhdmahy&recurring=false&tunnel_vision=false
+
+Tarifas - scanId=4405978 / scanRunId=2533774
+https://accessibility.browserstack.com/site-scanner/projects/MicrosCulipran%20-%20QA%20pagina%20tarifas%202026-12-04/builds?thBuildId=mcxbk9kyekizdrzp6zjztgxnvrgcbjsjo4v4tpvt&recurring=false&tunnel_vision=false

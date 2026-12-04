@@ -1,0 +1,30 @@
+MICROSCULIPRAN - EVIDENCIA MC-EV-02
+Período de referencia del QA: 26/10/2026 al 04/12/2026
+Fuente funcional: matriz de casos de prueba de MicrosCulipran y registros de ejecución funcional correspondientes al 04/12/2026.
+Fuente estática: repositorio Zectas2/MicrosCulipran, rama main, revisión de código realizada el 04/12/2026.
+Alcance: análisis de correspondencia entre incidencias funcionales registradas y las reglas implementadas en el código fuente. La inspección estática no sustituye una prueba funcional en producción.
+
+MC-CP032 - Validación de formularios y datos incorrectos - NOK registrado por pruebas funcionales.
+Observación de la ejecución: alta de vehículos con año 1800 y capacidad -1 aceptada; las fichas guardaron esos valores. La edición sí rechazó dichos valores.
+Revisión del código: app/Http/Controllers/Admin/VehiculoControlador.php
+- Método store(), líneas 41-42: anio='required|integer' y capacidad='required|integer'. No se comprueban límites mínimos ni máximos.
+- Método update(), líneas 70-71: anio='required|integer|min:2004|max:(año actual + 1)' y capacidad='required|integer|min:10'.
+Interpretación: el código revisado contiene una divergencia de reglas entre alta y edición que explica el resultado funcional registrado. Confirmar que el despliegue utiliza la misma versión antes de aplicar una corrección.
+Acción recomendada: uniformar validaciones en store y update; repetir el caso con datos inválidos y verificar que no se persistan, utilizando registros ficticios autorizados.
+
+MC-CP031 - Cierre de sesión e invalidación de acceso - NOK registrado por pruebas funcionales.
+Observación de la ejecución: /logout presentó el login; el botón Atrás volvió a mostrar una vista administrativa previa, mientras que nuevas solicitudes a /admin y /conductor redirigieron al login.
+Revisión del código:
+- app/Http/Controllers/Auth/AutenticacionControlador.php, método cerrarSesion() (aprox. líneas 55-63): Auth::logout(), session()->invalidate() y regenerateToken().
+- app/Http/Middleware/RoleMiddleware.php: comprobación Auth::check() para rutas restringidas.
+- routes/web.php: POST /logout.
+Interpretación: el comportamiento observado es compatible con recuperación de una página desde la caché o historial del navegador. No demuestra por sí solo que la sesión del servidor permanezca activa. Nuevas solicitudes protegidas fueron rechazadas, según la prueba.
+Acción recomendada: verificar respuestas Cache-Control de las pantallas protegidas, ajustar política de caché si corresponde y repetir con botón Atrás, recarga y apertura de URL protegidas en sesión cerrada.
+
+MC-CP019 - Acceso a portal y HTTPS - NOK registrado.
+La ejecución documentó que microsculipran.tech mostraba una página de dominio estacionado, mientras que microsculipran.duckdns.org era el despliegue funcional. Separar el fallo del dominio antiguo de la disponibilidad del dominio operativo; no volver a probar contra el dominio estacionado salvo que siga siendo parte del alcance contractual.
+
+Limitaciones de la revisión técnica:
+- El análisis del código no certifica la disponibilidad o configuración del despliegue en el VPS.
+- La comprobación de acceso por dominio, historial de navegación y validaciones de formularios está documentada en los registros funcionales de MC-CP019, MC-CP031 y MC-CP032.
+- Los hallazgos estáticos no acreditan por sí solos corrección, regresión ni cierre de esas incidencias.

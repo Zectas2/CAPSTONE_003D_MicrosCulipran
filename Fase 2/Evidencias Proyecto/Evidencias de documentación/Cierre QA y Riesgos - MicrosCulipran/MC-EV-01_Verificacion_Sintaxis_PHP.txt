@@ -1,0 +1,101 @@
+MICROSCULIPRAN - EVIDENCIA TÉCNICA MC-EV-01
+Período de referencia del QA: 26/10/2026 al 04/12/2026
+Fecha de verificación técnica: 03/12/2026
+Fuente: paquete de evidencias del código fuente disponible en Drive
+Método: ejecución de php -l para cada archivo PHP del proyecto (sin dependencias vendor/ ni node_modules/)
+Entorno de verificación: PHP CLI 8.4.24, contenedor local
+Resultado: 91 archivos verificados; 91 sin errores sintácticos; 0 errores.
+Alcance: sintaxis PHP. No valida autenticación, rutas en ejecución, acceso a PostgreSQL, despliegue, GPS ni permisos de usuarios.
+
+ARCHIVOS VERIFICADOS
+OK  app/Http/Controllers/Admin/ChoferControlador.php
+OK  app/Http/Controllers/Admin/InteligenciaOperativaControlador.php
+OK  app/Http/Controllers/Admin/MapaAdminControlador.php
+OK  app/Http/Controllers/Admin/NotificacionControlador.php
+OK  app/Http/Controllers/Admin/PanelAdministracionControlador.php
+OK  app/Http/Controllers/Admin/TarifaControlador.php
+OK  app/Http/Controllers/Admin/TurnoControlador.php
+OK  app/Http/Controllers/Admin/VehiculoControlador.php
+OK  app/Http/Controllers/Auth/AutenticacionControlador.php
+OK  app/Http/Controllers/Conductor/PanelControlador.php
+OK  app/Http/Controllers/Controller.php
+OK  app/Http/Controllers/Publico/HorarioControlador.php
+OK  app/Http/Controllers/Publico/InicioControlador.php
+OK  app/Http/Controllers/Publico/MapaControlador.php
+OK  app/Http/Controllers/Publico/NotificacionControlador.php
+OK  app/Http/Controllers/Publico/RutaControlador.php
+OK  app/Http/Controllers/Publico/TarifaControlador.php
+OK  app/Http/Controllers/Publico/TiemposControlador.php
+OK  app/Http/Middleware/RoleMiddleware.php
+OK  app/Models/Notificacion.php
+OK  app/Models/Recorrido.php
+OK  app/Models/Ruta.php
+OK  app/Models/TarifaTramo.php
+OK  app/Models/UbicacionVehiculo.php
+OK  app/Models/User.php
+OK  app/Models/Vehiculo.php
+OK  app/Providers/AppServiceProvider.php
+OK  bootstrap/app.php
+OK  bootstrap/providers.php
+OK  config/app.php
+OK  config/auth.php
+OK  config/broadcasting.php
+OK  config/cache.php
+OK  config/database.php
+OK  config/filesystems.php
+OK  config/logging.php
+OK  config/mail.php
+OK  config/queue.php
+OK  config/reverb.php
+OK  config/services.php
+OK  config/session.php
+OK  database/factories/UserFactory.php
+OK  database/migrations/0001_01_01_000000_create_users_table.php
+OK  database/migrations/2026_09_13_221547_create_vehiculos_table.php
+OK  database/migrations/2026_09_13_221548_create_rutas_table.php
+OK  database/migrations/2026_09_13_221549_create_tarifa_tramos_table.php
+OK  database/migrations/2026_09_13_221550_create_recorridos_table.php
+OK  database/migrations/2026_09_13_221551_create_ubicacion_vehiculos_table.php
+OK  database/migrations/2026_10_11_130906_add_datos_personales_to_usuarios_table.php
+OK  database/migrations/2026_10_11_134142_add_estado_to_usuarios_table.php
+OK  database/migrations/2026_10_11_180339_create_notificacions_table.php
+OK  database/migrations/2026_11_05_182648_create_cache_table.php
+OK  database/migrations/2026_11_05_205028_create_ubicacion_vehiculos_table.php
+OK  database/migrations/2026_11_12_043821_add_hora_programada_to_recorridos_table.php
+OK  database/migrations/2026_11_12_051933_make_hora_salida_nullable_in_recorridos_table.php
+OK  database/migrations/2026_11_12_061315_add_detalles_to_vehiculos_table.php
+OK  database/migrations/2026_11_12_171137_add_expediente_to_usuarios_table.php
+OK  database/seeders/DatabaseSeeder.php
+OK  public/index.php
+OK  resources/views/admin/agregar-chofer.blade.php
+OK  resources/views/admin/agregar-micro.blade.php
+OK  resources/views/admin/asignar-turno.blade.php
+OK  resources/views/admin/bi.blade.php
+OK  resources/views/admin/choferes.blade.php
+OK  resources/views/admin/crear-notificacion.blade.php
+OK  resources/views/admin/editar-chofer.blade.php
+OK  resources/views/admin/editar-micro.blade.php
+OK  resources/views/admin/index.blade.php
+OK  resources/views/admin/mapa.blade.php
+OK  resources/views/admin/micros.blade.php
+OK  resources/views/admin/tarifas.blade.php
+OK  resources/views/admin/ver-turnos.blade.php
+OK  resources/views/auth/login.blade.php
+OK  resources/views/auth/olvido.blade.php
+OK  resources/views/cliente/horarios.blade.php
+OK  resources/views/cliente/index.blade.php
+OK  resources/views/cliente/mapa.blade.php
+OK  resources/views/cliente/notificacion-detalle.blade.php
+OK  resources/views/cliente/notificaciones.blade.php
+OK  resources/views/cliente/rutas.blade.php
+OK  resources/views/cliente/tarifas.blade.php
+OK  resources/views/cliente/tiempos.blade.php
+OK  resources/views/conductor/index.blade.php
+OK  resources/views/conductor/itinerario.blade.php
+OK  resources/views/layouts/app.blade.php
+OK  routes/channels.php
+OK  routes/console.php
+OK  routes/web.php
+OK  tests/Feature/ExampleTest.php
+OK  tests/TestCase.php
+OK  tests/Unit/ExampleTest.php
